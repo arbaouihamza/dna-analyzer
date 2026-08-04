@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNA Analyzer — Analyse de séquences ADN</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts : Syne (display) + IBM Plex Mono (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ HEADER ══ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-helix">⌬</span>
+        <span class="logo-text">DNA<em>Analyzer</em></span>
+      </div>
+      <p class="tagline">Analyse de séquences · ORFs · Motifs bactériens</p>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════ MAIN ══ -->
+  <main class="container">
+
+    <!-- ── Section INPUT ──────────────────────────── -->
+    <section class="input-section card">
+      <div class="section-label">01 / SÉQUENCE D'ENTRÉE</div>
+      <h2>Entrez votre séquence ADN</h2>
+      <p class="hint">Format accepté : A, T, G, C (majuscules ou minuscules, espaces ignorés)</p>
+
+      <textarea
+        id="dna-input"
+        placeholder="Collez ou tapez votre séquence ADN ici…&#10;Exemple : ATGAAAGCAATTTTCGT..."
+        spellcheck="false"
+        autocomplete="off"
+      ></textarea>
+
+      <div class="input-actions">
+        <button id="btn-example" class="btn btn-ghost" title="Charger une séquence d'exemple">
+          <span>⟳</span> Exemple
+        </button>
+        <button id="btn-clear" class="btn btn-ghost" title="Effacer">
+          <span>✕</span> Effacer
+        </button>
+        <div class="seq-counter">
+          <span id="seq-length">0</span> nucléotides
+        </div>
+        <button id="btn-analyze" class="btn btn-primary">
+          <span class="btn-icon">▶</span>
+          Analyser
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Barre de progression / loader ──────────── -->
+    <div id="loader" class="loader hidden">
+      <div class="loader-bar"></div>
+      <p>Analyse en cours…</p>
+    </div>
+
+    <!-- ── Message d'erreur ───────────────────────── -->
+    <div id="error-box" class="error-box hidden"></div>
+
+    <!-- ═══════════════════ RÉSULTATS ══════════════ -->
+    <section id="results" class="results hidden">
+
+      <!-- Résumé global -->
+      <div class="section-label">02 / RÉSUMÉ</div>
+      <div class="summary-grid" id="summary-grid"></div>
+
+      <!-- Meilleur ORF -->
+      <div class="section-label">03 / MEILLEUR ORF</div>
+      <div id="best-orf-card" class="card best-orf-card"></div>
+
+      <!-- ═══ SECTION 04 : Lecture codon par codon ═══ -->
+      <div class="section-label">04 / LECTURE CODON PAR CODON — 6 CADRES
+        <span class="frame-legend">
+          <span class="leg leg-start">ATG start</span>
+          <span class="leg leg-stop">Stop</span>
+          <span class="leg leg-other">Codon</span>
+        </span>
+      </div>
+
+      <!-- Brin Sens 5'→3' -->
+      <div class="strand-block card">
+        <div class="strand-title">
+          <span class="strand-arrow sens-arrow">→</span>
+          Brin sens 5'→3'
+        </div>
+        <div id="frames-sens" class="frames-wrapper"></div>
+      </div>
+
+      <!-- Brin Antisens -->
+      <div class="strand-block card">
+        <div class="strand-title">
+          <span class="strand-arrow antisens-arrow">←</span>
+          Brin antisens (complémentaire inverse)
+        </div>
+        <div id="frames-antisens" class="frames-wrapper"></div>
+      </div>
+
+      <!-- Tous les ORFs -->
+      <div class="section-label">05 / TOUS LES ORFs
+        <span class="filter-row">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="sens">Sens 5'→3'</button>
+          <button class="filter-btn" data-filter="antisens">Antisens</button>
+        </span>
+      </div>
+      <div id="orfs-container" class="orfs-container"></div>
+
+      <!-- Motifs biologiques -->
+      <div class="section-label">06 / MOTIFS BIOLOGIQUES</div>
+      <div class="motifs-grid">
+
+        <!-- Promoteurs -->
+        <div class="motif-panel card" id="panel-promoters">
+          <div class="motif-header">
+            <span class="motif-icon">◈</span>
+            <div>
+              <h3>Promoteur bactérien</h3>
+              <small>Box -35 (TTGACA) + Box -10 (TATAAT)</small>
+            </div>
+          </div>
+          <div id="promoters-list" class="motif-list"></div>
+        </div>
+
+        <!-- Terminateurs -->
+        <div class="motif-panel card" id="panel-terminators">
+          <div class="motif-header">
+            <span class="motif-icon">◇</span>
+            <div>
+              <h3>Terminateur ρ-indépendant</h3>
+              <small>Épingle à cheveux + poly-T</small>
+            </div>
+          </div>
+          <div id="terminators-list" class="motif-list"></div>
+        </div>
+
+        <!-- Shine-Dalgarno -->
+        <div class="motif-panel card" id="panel-sd">
+          <div class="motif-header">
+            <span class="motif-icon">◉</span>
+            <div>
+              <h3>Shine-Dalgarno</h3>
+              <small>Consensus AGGAGG · ~7-9 nt avant ATG</small>
+            </div>
+          </div>
+          <div id="sd-list" class="motif-list"></div>
+        </div>
+
+      </div><!-- /motifs-grid -->
+
+    </section><!-- /results -->
+  </main>
+
+  <footer class="site-footer">
+    <p>DNA Analyzer · Propulsé par <strong>Biopython</strong> + <strong>Flask</strong></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

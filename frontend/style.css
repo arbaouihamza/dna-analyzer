@@ -1,0 +1,805 @@
+/* ═══════════════════════════════════════════════════════════
+   style.css — DNA Analyzer  |  Thème clair "Lab Notebook"
+   Fonts : Syne (display) + IBM Plex Mono (mono)
+══════════════════════════════════════════════════════════════ */
+:root {
+  --bg:          #f4f6fb;
+  --surface:     #ffffff;
+  --surface2:    #eef1f8;
+  --border:      #d0d8ea;
+  --border-hi:   #a8b8d8;
+  --accent:      #0a6e5c;
+  --accent-lt:   #e8f5f2;
+  --accent2:     #1a56c4;
+  --accent2-lt:  #e8effe;
+  --accent3:     #c23b00;
+  --accent3-lt:  #fff0eb;
+  --accent5:     #8a6500;
+  --accent5-lt:  #fdf5e0;
+  --text:        #1a2035;
+  --text-muted:  #7a8aaa;
+  --text-dim:    #4a5878;
+  --font-display:'Syne', sans-serif;
+  --font-mono:   'IBM Plex Mono', monospace;
+  --radius:      6px;
+  --radius-lg:   12px;
+  --shadow-sm:   0 1px 4px rgba(10,30,80,.07);
+  --shadow-md:   0 4px 16px rgba(10,30,80,.10);
+  --transition:  0.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-mono);font-size:14px;line-height:1.7;min-height:100vh;
+  background-image:linear-gradient(rgba(10,110,92,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,110,92,.05) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.site-header{
+  border-bottom:1px solid var(--border);background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);
+}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-helix{font-size:1.8rem;color:var(--accent);line-height:1;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.12)}}
+.logo-text{font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;color:var(--text)}
+.logo-text em{color:var(--accent);font-style:normal}
+.tagline{font-size:.78rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-left:auto}
+.container{max-width:1100px;margin:0 auto;padding:40px 32px 80px;display:flex;flex-direction:column;gap:32px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:28px;box-shadow:var(--shadow-sm);transition:box-shadow var(--transition),border-color var(--transition);
+}
+.card:hover{border-color:var(--border-hi);box-shadow:var(--shadow-md)}
+.section-label{
+  font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px;
+}
+.input-section h2{font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:4px;color:var(--text)}
+.hint{font-size:.78rem;color:var(--text-muted);margin-bottom:18px}
+textarea#dna-input{
+  width:100%;min-height:140px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:var(--radius);color:var(--accent);
+  font-family:var(--font-mono);font-size:.88rem;line-height:1.8;padding:16px;
+  resize:vertical;outline:none;transition:border-color var(--transition),box-shadow var(--transition);
+  word-break:break-all;letter-spacing:.06em;
+}
+textarea#dna-input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(10,110,92,.12)}
+textarea#dna-input::placeholder{color:var(--text-muted);letter-spacing:0}
+.input-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.seq-counter{margin-left:auto;font-size:.78rem;color:var(--text-dim)}
+#seq-length{color:var(--accent);font-weight:600}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 18px;
+  border-radius:var(--radius);border:1px solid var(--border);cursor:pointer;
+  font-family:var(--font-mono);font-size:.82rem;font-weight:500;letter-spacing:.04em;
+  transition:all var(--transition);outline:none;
+}
+.btn-ghost{background:var(--surface);color:var(--text-dim)}
+.btn-ghost:hover{border-color:var(--border-hi);color:var(--text);background:var(--surface2)}
+.btn-primary{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;
+}
+.btn-primary:hover{background:#0b8a73;box-shadow:0 4px 14px rgba(10,110,92,.28);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-icon{font-size:.7rem}
+.loader{text-align:center;padding:24px;color:var(--text-dim);font-size:.82rem;letter-spacing:.06em}
+.loader-bar{
+  height:3px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
+  border-radius:2px;margin-bottom:12px;animation:scan 1.4s ease-in-out infinite;background-size:200% 100%;
+}
+@keyframes scan{0%{background-position:-100% 0}100%{background-position:300% 0}}
+.error-box{
+  background:var(--accent3-lt);border:1px solid rgba(194,59,0,.25);
+  border-radius:var(--radius);color:var(--accent3);padding:16px 20px;font-size:.85rem;
+}
+.hidden{display:none !important}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:32px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;display:flex;flex-direction:column;gap:4px;
+  box-shadow:var(--shadow-sm);transition:box-shadow var(--transition),border-color var(--transition);
+}
+.stat-card:hover{border-color:var(--border-hi);box-shadow:var(--shadow-md)}
+.stat-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted)}
+.stat-value{font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1;color:var(--accent)}
+.stat-sub{font-size:.72rem;color:var(--text-muted)}
+.best-orf-card{border-color:var(--accent);background:var(--accent-lt);margin-bottom:32px}
+.best-orf-card h3{
+  font-family:var(--font-display);font-size:1.1rem;color:var(--accent);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.orf-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+}
+.badge-sens   {background:var(--accent-lt); color:var(--accent); border:1px solid rgba(10,110,92,.25)}
+.badge-antisens{background:var(--accent2-lt);color:var(--accent2);border:1px solid rgba(26,86,196,.25)}
+.badge-frame  {background:var(--accent5-lt);color:var(--accent5);border:1px solid rgba(138,101,0,.2)}
+.badge-stop   {background:var(--accent3-lt);color:var(--accent3);border:1px solid rgba(194,59,0,.2)}
+.seq-block{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;font-size:.78rem;line-height:1.9;word-break:break-all;
+  letter-spacing:.05em;margin-bottom:12px;max-height:160px;overflow-y:auto;
+}
+.seq-block.dna{color:var(--accent)}
+.seq-block-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-bottom:6px}
+.filter-row{display:inline-flex;gap:6px;margin-left:16px}
+.filter-btn{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  color:var(--text-dim);cursor:pointer;font-family:var(--font-mono);font-size:.68rem;
+  padding:3px 12px;letter-spacing:.06em;transition:all var(--transition);
+}
+.filter-btn.active,.filter-btn:hover{background:var(--accent-lt);border-color:var(--accent);color:var(--accent)}
+.orfs-container{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:14px;margin-bottom:32px;
+}
+.orf-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.orf-card:hover{border-color:var(--border-hi);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.orf-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.orf-title{font-weight:600;font-size:.82rem;color:var(--text)}
+.orf-coords{font-size:.72rem;color:var(--text-muted);margin-bottom:8px}
+.orf-dna{
+  font-size:.72rem;color:var(--accent);word-break:break-all;line-height:1.7;
+  letter-spacing:.04em;background:var(--accent-lt);border-radius:var(--radius);
+  padding:8px 10px;border:1px solid rgba(10,110,92,.15);
+}
+.empty-state{color:var(--text-muted);font-size:.82rem;padding:20px;text-align:center;grid-column:1/-1}
+.motifs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.motif-header{
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;
+  padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.motif-icon{font-size:1.6rem;line-height:1;flex-shrink:0}
+#panel-promoters   .motif-icon{color:var(--accent5)}
+#panel-terminators .motif-icon{color:var(--accent3)}
+#panel-sd          .motif-icon{color:var(--accent2)}
+.motif-header h3{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.motif-header small{font-size:.7rem;color:var(--text-muted);letter-spacing:.04em}
+.motif-list{display:flex;flex-direction:column;gap:10px}
+.motif-item{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;font-size:.78rem;line-height:1.6;
+}
+.motif-item-title{font-weight:600;color:var(--text);margin-bottom:4px;font-size:.8rem}
+.motif-item p{color:var(--text-dim);margin-bottom:3px}
+.motif-item .highlight{color:var(--accent);font-weight:600}
+.motif-tag{
+  display:inline-block;background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:1px 7px;font-size:.72rem;color:var(--accent);
+  letter-spacing:.06em;font-family:var(--font-mono);font-weight:600;
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--surface2)}
+::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+.site-footer{
+  border-top:1px solid var(--border);text-align:center;padding:20px;
+  font-size:.75rem;color:var(--text-muted);background:var(--surface);
+}
+.site-footer strong{color:var(--accent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.results{animation:fadeUp .4s ease}
+@media(max-width:640px){
+  .container{padding:20px 16px 60px}
+  .header-inner{padding:12px 16px}
+  .tagline{display:none}
+  .orfs-container,.motifs-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ══════════════════════════════════════════════════════════
+   SECTION CODON PAR CODON — 6 CADRES DE LECTURE
+══════════════════════════════════════════════════════════ */
+
+/* Légende dans le titre de section */
+.frame-legend {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 14px;
+  align-items: center;
+}
+.leg {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid transparent;
+}
+.leg-start { background: rgba(10,110,92,.15); color: var(--accent);  border-color: rgba(10,110,92,.3); }
+.leg-stop  { background: rgba(194,59,0,.12);  color: var(--accent3); border-color: rgba(194,59,0,.3); }
+.leg-other { background: var(--surface2);     color: var(--text-dim);border-color: var(--border); }
+
+/* Bloc brin (carte contenant les 3 cadres) */
+.strand-block {
+  margin-bottom: 0;   /* gap de la section gère l'espacement */
+}
+.strand-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.strand-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.sens-arrow     { background: var(--accent-lt);  color: var(--accent);  border: 1.5px solid rgba(10,110,92,.3); }
+.antisens-arrow { background: var(--accent2-lt); color: var(--accent2); border: 1.5px solid rgba(26,86,196,.3); }
+
+/* Wrapper contenant les 3 cadres */
+.frames-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Un cadre de lecture */
+.frame-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Étiquette du cadre "+1", "+2", "+3" */
+.frame-label {
+  flex-shrink: 0;
+  width: 36px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* Info à droite : nb starts / stops */
+.frame-stats {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  min-width: 60px;
+}
+.frame-stats .fstat-start { color: var(--accent); font-weight: 600; }
+.frame-stats .fstat-stop  { color: var(--accent3); font-weight: 600; }
+
+/* Zone de défilement horizontale des codons */
+.codons-scroll {
+  flex: 1;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.codons-track {
+  display: flex;
+  flex-wrap: wrap;         /* retour à la ligne automatique */
+  gap: 3px;
+  align-items: center;
+  min-width: max-content;  /* empêche la compression des codons */
+}
+
+/* Nucléotides non utilisés au début (offset) */
+.frame-offset-nt {
+  display: inline-flex;
+  gap: 1px;
+}
+.offset-nt {
+  width: 11px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+
+/* Nucléotides restants en fin de séquence */
+.frame-remainder {
+  display: inline-flex;
+  gap: 1px;
+  margin-left: 3px;
+}
+.remainder-nt {
+  width: 11px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+}
+
+/* ─── Codon individuel ──── */
+.codon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  position: relative;
+}
+.codon-letters {
+  display: flex;
+  gap: 1px;
+}
+.codon-nt {
+  width: 14px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  border-radius: 3px;
+  transition: transform 0.1s;
+  font-family: var(--font-mono);
+}
+.codon:hover .codon-nt { transform: translateY(-2px); }
+
+/* Codon ordinaire */
+.codon-other .codon-nt {
+  background: var(--surface2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+}
+
+/* Codon start ATG — vert */
+.codon-start .codon-nt {
+  background: var(--accent-lt);
+  color: var(--accent);
+  border: 1px solid rgba(10,110,92,.35);
+  font-weight: 700;
+}
+/* Souligner le codon start */
+.codon-start::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+/* Codon stop — rouge-orange */
+.codon-stop .codon-nt {
+  background: var(--accent3-lt);
+  color: var(--accent3);
+  border: 1px solid rgba(194,59,0,.3);
+  font-weight: 700;
+}
+.codon-stop::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--accent3);
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+/* Tooltip sur hover */
+.codon[title]:hover::before {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Couleurs individuelles des nucléotides par base */
+.nt-A { color: #0a7a2a !important; }
+.nt-T { color: #b84800 !important; }
+.nt-G { color: #1a56c4 !important; }
+.nt-C { color: #7c3aed !important; }
+
+/* Scrollbar horizontale fine pour les codons */
+.codons-scroll::-webkit-scrollbar { height: 4px; }
+.codons-scroll::-webkit-scrollbar-track { background: var(--surface2); }
+.codons-scroll::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 2px; }
+
+/* Message vide */
+.frames-empty {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 12px 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SÉQUENCE PROTÉIQUE — acides aminés colorés
+══════════════════════════════════════════════════════════ */
+
+/* Bloc protéine dans le meilleur ORF */
+.protein-block {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+  background: #fdfcfa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+/* Acide aminé individuel */
+.aa {
+  display: inline-block;
+  width: 16px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: default;
+  margin: 1px 0;
+  position: relative;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.aa:hover {
+  transform: translateY(-3px) scale(1.15);
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  z-index: 5;
+}
+
+/* Tooltip sur hover */
+.aa[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 20;
+  font-weight: 400;
+}
+
+/* ── Couleurs par groupe d'acides aminés ── */
+/* Non polaires : gris-bleu */
+.aa-nonpol {
+  background: #e8ecf4;
+  color: #3a4a6a;
+  border: 1px solid #c8d0e0;
+}
+/* Polaires : vert clair */
+.aa-pol {
+  background: #e4f5ee;
+  color: #0a6e3a;
+  border: 1px solid #b0ddc8;
+}
+/* Acides (chargés −) : rouge clair */
+.aa-acid {
+  background: #fdecea;
+  color: #b02020;
+  border: 1px solid #f0b8b8;
+}
+/* Basiques (chargés +) : bleu clair */
+.aa-base {
+  background: #e6effe;
+  color: #1a46b0;
+  border: 1px solid #aac0f0;
+}
+/* Aromatiques : violet clair */
+.aa-aromat {
+  background: #f3effe;
+  color: #6020b0;
+  border: 1px solid #c8a8e8;
+}
+/* Méthionine (start) : or */
+.aa-met {
+  background: #fdf5e0;
+  color: #7a5800;
+  border: 1px solid #e0c060;
+  font-weight: 800;
+}
+
+/* Légende des couleurs */
+.protein-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+.aa-leg {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: default;
+}
+/* Réutilise les mêmes couleurs */
+.aa-leg.aa-nonpol { background:#e8ecf4; color:#3a4a6a; border:1px solid #c8d0e0; }
+.aa-leg.aa-pol    { background:#e4f5ee; color:#0a6e3a; border:1px solid #b0ddc8; }
+.aa-leg.aa-acid   { background:#fdecea; color:#b02020; border:1px solid #f0b8b8; }
+.aa-leg.aa-base   { background:#e6effe; color:#1a46b0; border:1px solid #aac0f0; }
+.aa-leg.aa-aromat { background:#f3effe; color:#6020b0; border:1px solid #c8a8e8; }
+.aa-leg.aa-special{ background:#fdf5e0; color:#7a5800; border:1px solid #e0c060; }
+
+/* Protéine mini dans les cartes ORF */
+.orf-sub-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin: 8px 0 3px;
+}
+.orf-protein-mini {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 2;
+  word-break: break-all;
+  background: #fdfcfa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  letter-spacing: 0.02em;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TABLEAU DES 6 CADRES DE LECTURE — refonte complète
+══════════════════════════════════════════════════════════ */
+
+/* Carte contenant le tableau */
+.frame-table-card { padding: 20px 24px; }
+
+/* Contrôles zoom */
+.frame-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.frame-controls-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.zoom-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  transition: all var(--transition);
+}
+.zoom-btn.active,
+.zoom-btn:hover {
+  background: var(--accent-lt);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nt-per-row-info {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* Zone de défilement du tableau */
+.frame-table-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.frame-table-scroll::-webkit-scrollbar { height: 6px; }
+.frame-table-scroll::-webkit-scrollbar-track { background: var(--surface2); }
+.frame-table-scroll::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+
+/* Bloc de n nucléotides */
+.nt-block {
+  padding: 12px 0 12px 0;
+  border-bottom: 2px solid var(--border);
+}
+.nt-block:last-child { border-bottom: none; }
+
+/* ── UNE LIGNE du tableau ─────────────────────────────── */
+.ft-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 28px;
+}
+
+/* Étiquette à gauche */
+.ft-label {
+  flex-shrink: 0;
+  width: 110px;
+  padding: 0 10px 0 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  background: var(--surface2);
+  text-transform: uppercase;
+}
+.ft-label-frame   { color: var(--text-dim); font-size: 0.66rem; }
+.ft-label-antisens { color: var(--accent2); }
+.ft-label.ft-label-antisens { color: var(--accent2); }
+
+/* Conteneur des cellules */
+.ft-cells {
+  display: flex;
+  align-items: stretch;
+}
+
+/* ── UNE CELLULE (1 nucléotide) ───────────────────────── */
+.ft-cell {
+  width: 26px;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-right: 1px solid rgba(0,0,0,.04);
+  position: relative;
+  cursor: default;
+}
+
+/* Ligne des positions */
+.ft-row-pos { min-height: 22px; }
+.ft-pos {
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  min-height: 22px;
+  background: var(--surface2);
+}
+.ft-pos-mid   { color: var(--text-dim);  font-weight: 500; }
+.ft-pos-major { color: var(--accent);    font-weight: 700; }
+
+/* Nucléotides du brin sens */
+.ft-row-sens .ft-nt { background: #f0faf6; }
+.ft-row-comp .ft-nt-comp { background: #f5f0ff; color: var(--accent4) !important; font-style: italic; }
+
+/* Nucléotides du brin antisens */
+.ft-row-antisens-seq .ft-nt-antisens { background: #eef3ff; color: var(--accent2) !important; }
+
+/* ── COULEURS DES NUCLÉOTIDES ─────────────────────────── */
+/* déjà définies plus haut : .nt-A .nt-T .nt-G .nt-C */
+
+/* ── SÉPARATEUR entre brins ───────────────────────────── */
+.ft-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 3px 0;
+}
+.ft-sep-antisens {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent2), transparent);
+  margin: 4px 0;
+}
+
+/* ── CELLULES DE CADRE ────────────────────────────────── */
+.ft-row-frame { min-height: 30px; }
+.ft-row-sens  .ft-label-frame { border-left: 3px solid var(--accent); }
+.ft-row-antisens .ft-label-frame { border-left: 3px solid var(--accent2); }
+
+/* Cellule codon ordinaire */
+.ft-codon-cell {
+  min-height: 28px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--surface2);
+  color: var(--text-dim);
+}
+.ft-empty { color: var(--border); background: transparent; font-weight: 400; }
+
+/* Hors cadre (offset / reste) */
+.ft-kind-offset,
+.ft-kind-remainder {
+  background: #f8f8f8;
+  color: #ccc;
+  font-style: italic;
+}
+
+/* Codon ordinaire */
+.ft-kind-other { background: #f1f4fb; color: var(--text-dim); }
+
+/* Codon ATG start ─ vert */
+.ft-kind-start {
+  background: #d4f0e8;
+  color: #076b4a;
+  font-weight: 800;
+}
+
+/* Codon stop ─ rouge-orange */
+.ft-kind-stop {
+  background: #fde8e0;
+  color: #b83000;
+  font-weight: 800;
+}
+
+/* Bordures gauche/droite des codons (groupement visuel) */
+.ft-codon-start-cell {
+  border-left: 2px solid rgba(0,0,0,.18) !important;
+  border-radius: 3px 0 0 3px;
+}
+.ft-codon-end-cell {
+  border-right: 2px solid rgba(0,0,0,.18) !important;
+  border-radius: 0 3px 3px 0;
+}
+/* Renforcer les bordures pour start/stop */
+.ft-kind-start.ft-codon-start-cell { border-left-color: #076b4a !important; }
+.ft-kind-start.ft-codon-end-cell   { border-right-color: #076b4a !important; }
+.ft-kind-stop.ft-codon-start-cell  { border-left-color: #b83000 !important; }
+.ft-kind-stop.ft-codon-end-cell    { border-right-color: #b83000 !important; }
+
+/* Hover sur les cellules de cadre */
+.ft-codon-cell:hover {
+  filter: brightness(.92);
+  z-index: 2;
+}
+
+/* Légende mise à jour */
+.leg-offset {
+  background: #f8f8f8;
+  color: #aaa;
+  border: 1px solid #ddd;
+  font-style: italic;
+}

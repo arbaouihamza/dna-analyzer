@@ -70,7 +70,3 @@ biopython >= 1.81
 flask >= 3.0
 flask-cors >= 4.0
 ```
-
-## Licence
-
-MIT
